@@ -452,3 +452,11 @@ button.avatar:hover{filter:brightness(.96)}
 .gal-btn.l{left:12px}.gal-btn.r{right:12px}
 .gal-btn:hover{background:#fff}
 .gal-count{position:absolute;bottom:12px;right:12px;background:rgba(23,24,28,.7);color:#fff;font-size:12px;padding:3px 10px;border-radius:12px}
+
+/* hero photos on phones: sized by aspect ratio (no percentage heights, which some phone browsers stretch) */
+@media (max-width:760px){
+  .hero-art{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;min-height:0;gap:10px;flex:1 1 100%;width:100%;min-width:0}
+  .hero-art img.ph{height:auto;min-height:0;max-width:100%;aspect-ratio:3/4;border-radius:18px}
+  .hero-art img.ph.big{grid-column:1/-1;grid-row:auto;aspect-ratio:4/5}
+  .hero-copy{flex:1 1 100%;min-width:0}
+}
