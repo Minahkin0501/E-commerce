@@ -17,8 +17,23 @@ export async function requireAuth(req, res, next) {
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
   if (!token) return res.status(401).json({ message: 'Please sign in to continue.' });
 
+  let firebase;
   try {
-    const decoded = await getAuth().verifyIdToken(token);
+    firebase = getAuth();
+  } catch (err) {
+    console.error('Firebase Admin setup failed:', err.message);
+    return res.status(500).json({ message: "Sign-in isn't set up correctly on the server. Check the FIREBASE_* settings." });
+  }
+
+  let decoded;
+  try {
+    decoded = await firebase.verifyIdToken(token);
+  } catch (err) {
+    console.error('Sign-in token rejected:', err.code, err.message);
+    return res.status(401).json({ message: 'Your session has expired. Please sign in again.' });
+  }
+
+  try {
     const email = (decoded.email || '').toLowerCase();
     // Only promote to admin when Firebase has verified the email address.
     const shouldBeAdmin = decoded.email_verified && adminEmails().includes(email);
@@ -44,7 +59,8 @@ export async function requireAuth(req, res, next) {
     req.emailVerified = !!decoded.email_verified;
     next();
   } catch (err) {
-    return res.status(401).json({ message: 'Your session has expired. Please sign in again.' });
+    console.error('Could not load the user account:', err.message);
+    return res.status(500).json({ message: 'We could not load your account. Please try again.' });
   }
 }
 
@@ -54,7 +70,8 @@ export async function requireAdmin(req, res, next) {
   try {
     await getAuth().verifyIdToken(req.token, true);
     next();
-  } catch {
+  } catch (err) {
+    console.error('Admin session check failed:', err.code, err.message);
     return res.status(401).json({ message: 'Your session has expired. Please sign in again.' });
   }
 }
