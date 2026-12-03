@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Block heel sandals">
+<rect width="600" height="750" fill="#DCE7E0"/>
+<circle cx="480" cy="140" r="110" fill="#fff" opacity=".5"/>
+<circle cx="90" cy="690" r="150" fill="#17181C" opacity=".05"/>
+<rect x="112" y="528" width="78" height="150" rx="8" fill="#6F4527"/>
+<path d="M104 520 L488 552 C522 556 524 596 490 598 L146 588 C108 586 96 548 104 520 Z" fill="#9B6B43"/>
+<path d="M104 520 L488 552" stroke="#C99A70" stroke-width="5" opacity=".8"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M360 548 C366 468 436 468 458 556" stroke="#C98E5F" stroke-width="28"/>
+<path d="M150 528 C150 428 232 392 318 462 L392 548" stroke="#C98E5F" stroke-width="22"/>
+<path d="M150 528 C150 470 160 430 188 400" stroke="#C98E5F" stroke-width="22"/>
+</g>
+<circle cx="188" cy="402" r="12" fill="#E6C36A" stroke="#B28E2F" stroke-width="4"/>
+</svg>

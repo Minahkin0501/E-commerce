@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Wide-leg trousers">
+<rect width="600" height="750" fill="#E1E3EE"/>
+<circle cx="480" cy="140" r="110" fill="#fff" opacity=".5"/>
+<circle cx="90" cy="690" r="150" fill="#17181C" opacity=".05"/>
+<path d="M215 160 L385 160 L478 668 L322 668 L300 330 L278 668 L122 668 Z" fill="#3C4A63"/>
+<rect x="212" y="124" width="176" height="40" rx="8" fill="#2A3548"/>
+<path d="M300 164 L300 330" stroke="#2A3548" stroke-width="5"/>
+<path d="M232 170 C250 230 262 260 262 290 M368 170 C350 230 338 260 338 290" stroke="#2A3548" stroke-width="4" fill="none"/>
+<path d="M205 330 L168 668 M395 330 L432 668" stroke="#55658A" stroke-width="5" opacity=".7"/>
+<g fill="#2A3548"><rect x="236" y="116" width="10" height="26" rx="3"/><rect x="290" y="116" width="10" height="26" rx="3"/><rect x="354" y="116" width="10" height="26" rx="3"/></g>
+<circle cx="316" cy="190" r="8" fill="#9AA6C2"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Silk scarf">
+<rect width="600" height="750" fill="#EFE1D6"/>
+<circle cx="480" cy="140" r="110" fill="#fff" opacity=".5"/>
+<circle cx="90" cy="690" r="150" fill="#17181C" opacity=".05"/>
+<path d="M130 170 C210 120 270 240 350 190 S470 130 480 180 L462 560 C400 620 340 510 270 560 S160 620 112 560 Z" fill="#D95F76" stroke="#B43F57" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#FBEFE4" opacity=".9"><circle cx="190" cy="250" r="16"/><circle cx="300" cy="300" r="12"/><circle cx="400" cy="250" r="16"/><circle cx="240" cy="380" r="12"/><circle cx="350" cy="420" r="16"/><circle cx="170" cy="470" r="12"/><circle cx="420" cy="500" r="12"/><circle cx="290" cy="500" r="10"/></g>
+<g fill="#F2B544" opacity=".95"><circle cx="250" cy="220" r="8"/><circle cx="330" cy="360" r="8"/><circle cx="210" cy="320" r="8"/><circle cx="410" cy="370" r="8"/><circle cx="240" cy="540" r="8"/></g>
+<path d="M130 575 L124 625 M170 590 L164 640 M210 595 L206 645 M270 570 L268 620 M320 560 L322 610 M380 580 L384 630 M430 560 L436 612" stroke="#B43F57" stroke-width="5" stroke-linecap="round"/>
+</svg>

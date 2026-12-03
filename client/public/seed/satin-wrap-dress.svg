@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Satin wrap dress">
+<rect width="600" height="750" fill="#F1DDDD"/>
+<circle cx="480" cy="140" r="110" fill="#fff" opacity=".5"/>
+<circle cx="90" cy="690" r="150" fill="#17181C" opacity=".05"/>
+<path d="M258 150 L252 96 M342 150 L348 96" stroke="#8C2F45" stroke-width="14" stroke-linecap="round"/>
+<path d="M258 150 L300 250 L342 150 L372 300 L228 300 Z" fill="#8C2F45"/>
+<path d="M228 300 L372 300 C400 440 450 580 478 668 L122 668 C150 580 200 440 228 300 Z" fill="#8C2F45"/>
+<path d="M300 250 L372 300 L338 668" stroke="#B5546C" stroke-width="6" fill="none" opacity=".8"/>
+<path d="M258 150 L300 250 L342 150" fill="none" stroke="#5E1D2E" stroke-width="7" stroke-linejoin="round"/>
+<rect x="228" y="292" width="144" height="18" rx="4" fill="#5E1D2E"/>
+<path d="M372 301 L412 282 L408 322 Z" fill="#5E1D2E"/>
+<path d="M200 420 C190 520 160 600 150 668 M270 380 C260 500 235 590 228 668 M440 420 C450 520 470 600 480 668" stroke="#B5546C" stroke-width="4" fill="none" opacity=".55"/>
+</svg>

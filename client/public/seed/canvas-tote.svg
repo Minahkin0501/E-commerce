@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Everyday canvas tote">
+<rect width="600" height="750" fill="#DCE7E0"/>
+<circle cx="480" cy="140" r="110" fill="#fff" opacity=".5"/>
+<circle cx="90" cy="690" r="150" fill="#17181C" opacity=".05"/>
+<path d="M232 310 C232 150 368 150 368 310" fill="none" stroke="#B8A57C" stroke-width="18" stroke-linecap="round"/>
+<path d="M165 300 L435 300 L458 650 L142 650 Z" fill="#E3D3AE" stroke="#B8A57C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M172 336 L428 336" stroke="#B8A57C" stroke-width="4" stroke-dasharray="12 10"/>
+<rect x="245" y="430" width="110" height="120" rx="10" fill="#fff" opacity=".55"/>
+<circle cx="300" cy="478" r="26" fill="#0E6B58"/>
+<path d="M288 478 L297 488 L314 466" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152 640 L448 640" stroke="#B8A57C" stroke-width="4" stroke-dasharray="12 10"/>
+</svg>

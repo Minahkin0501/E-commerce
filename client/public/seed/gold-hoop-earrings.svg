@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Gold hoop earrings">
+<rect width="600" height="750" fill="#E1E3EE"/>
+<circle cx="480" cy="140" r="110" fill="#fff" opacity=".5"/>
+<circle cx="90" cy="690" r="150" fill="#17181C" opacity=".05"/>
+<g fill="none" stroke-linecap="round">
+<circle cx="205" cy="430" r="82" stroke="#D4A93C" stroke-width="18"/>
+<circle cx="395" cy="430" r="82" stroke="#D4A93C" stroke-width="18"/>
+<path d="M146 392 A68 68 0 0 1 192 358" stroke="#fff" stroke-width="6" opacity=".7"/>
+<path d="M336 392 A68 68 0 0 1 382 358" stroke="#fff" stroke-width="6" opacity=".7"/>
+<circle cx="205" cy="318" r="14" stroke="#D4A93C" stroke-width="7"/>
+<circle cx="395" cy="318" r="14" stroke="#D4A93C" stroke-width="7"/>
+</g>
+</svg>

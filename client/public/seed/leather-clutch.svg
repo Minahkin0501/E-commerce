@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Leather clutch">
+<rect width="600" height="750" fill="#F1DDDD"/>
+<circle cx="480" cy="140" r="110" fill="#fff" opacity=".5"/>
+<circle cx="90" cy="690" r="150" fill="#17181C" opacity=".05"/>
+<rect x="120" y="320" width="360" height="230" rx="24" fill="#A8744A"/>
+<path d="M120 346 Q120 320 146 320 L454 320 Q480 320 480 346 L480 400 Q300 480 120 400 Z" fill="#C99A70"/>
+<path d="M136 352 L136 396 Q300 466 464 396 L464 352" fill="none" stroke="#F0D5B8" stroke-width="3" stroke-dasharray="9 8" opacity=".9"/>
+<circle cx="300" cy="446" r="20" fill="#E6C36A" stroke="#B28E2F" stroke-width="5"/>
+<circle cx="300" cy="446" r="7" fill="#B28E2F"/>
+<path d="M140 520 L460 520" stroke="#C99A70" stroke-width="3" stroke-dasharray="9 8" opacity=".8"/>
+</svg>

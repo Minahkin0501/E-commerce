@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Linen overshirt">
+<rect width="600" height="750" fill="#EFE1D6"/>
+<circle cx="480" cy="140" r="110" fill="#fff" opacity=".5"/>
+<circle cx="90" cy="690" r="150" fill="#17181C" opacity=".05"/>
+<path d="M215 160 L260 128 L340 128 L385 160 L478 340 L424 372 L385 300 L385 620 L215 620 L215 300 L176 372 L122 340 Z" fill="#F7F3EA" stroke="#B9AD98" stroke-width="6" stroke-linejoin="round"/>
+<path d="M300 190 L300 620" stroke="#B9AD98" stroke-width="5"/>
+<path d="M260 128 L300 200 L340 128 L318 114 L300 148 L282 114 Z" fill="#fff" stroke="#B9AD98" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#B9AD98"><circle cx="300" cy="240" r="7"/><circle cx="300" cy="310" r="7"/><circle cx="300" cy="380" r="7"/><circle cx="300" cy="450" r="7"/><circle cx="300" cy="520" r="7"/><circle cx="300" cy="590" r="7"/></g>
+<rect x="326" y="300" width="46" height="54" rx="4" fill="none" stroke="#B9AD98" stroke-width="5"/>
+<path d="M236 200 L236 600 M364 200 L364 270" stroke="#B9AD98" stroke-width="3" opacity=".5" stroke-dasharray="10 12"/>
+</svg>

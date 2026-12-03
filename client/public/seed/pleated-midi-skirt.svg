@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Pleated midi skirt">
+<rect width="600" height="750" fill="#DCE7E0"/>
+<circle cx="480" cy="140" r="110" fill="#fff" opacity=".5"/>
+<circle cx="90" cy="690" r="150" fill="#17181C" opacity=".05"/>
+<path d="M225 204 L375 204 L478 650 L122 650 Z" fill="#B7704A"/>
+<rect x="222" y="168" width="156" height="38" rx="8" fill="#8E4F2E"/>
+<g stroke="#8E4F2E" stroke-width="4" opacity=".6">
+<path d="M240 206 L164 648"/><path d="M255 206 L198 648"/><path d="M270 206 L232 648"/><path d="M285 206 L266 648"/><path d="M300 206 L300 648"/><path d="M315 206 L334 648"/><path d="M330 206 L368 648"/><path d="M345 206 L402 648"/><path d="M360 206 L436 648"/>
+</g>
+<g stroke="#D58E65" stroke-width="5" opacity=".7"><path d="M247 206 L181 648"/><path d="M277 206 L249 648"/><path d="M307 206 L317 648"/><path d="M337 206 L385 648"/></g>
+</svg>
