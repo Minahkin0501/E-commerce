@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
+import { WhatsAppIcon, whatsappLink } from '../components/WhatsApp.jsx';
 import { ErrorMsg, Loading, StatusBadge, Steps, Spinner } from '../components/ui.jsx';
-import { money, deliveryLabel } from '../utils';
+import { money, deliveryLabel, lineKey, optionText } from '../utils';
 
 const HOLD_HOURS = Number(import.meta.env.VITE_ORDER_EXPIRY_HOURS) || 24;
 
@@ -105,6 +106,9 @@ export default function Payment() {
               <div>
                 <div className="bold">Delivery fee is not included</div>
                 <div className="small">Delivery rates vary with your location. Our dispatch team will contact you with the actual delivery price. The amount below covers your items only.</div>
+                <a className="wa-link" href={whatsappLink(`Hello, I'd like to know the delivery price for my order ${order.orderNumber}.`)} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon size={18} /> Ask dispatch on WhatsApp
+                </a>
               </div>
             </div>
           )}
@@ -149,7 +153,7 @@ export default function Payment() {
         <aside className="r card sum stack" style={{ gap: 6 }}>
           <h3 style={{ marginBottom: 8 }}>Order {order.orderNumber}</h3>
           {order.items.map((it) => (
-            <div className="ln" key={it.product}><span>{it.name} <span className="muted">× {it.qty}</span></span><span>{money(it.price * it.qty)}</span></div>
+            <div className="ln" key={lineKey(it)}><span>{it.name} <span className="muted">× {it.qty}</span>{optionText(it) && <span className="muted small" style={{ display: 'block' }}>{optionText(it)}</span>}</span><span>{money(it.price * it.qty)}</span></div>
           ))}
           <div className="ln" style={{ borderTop: '1px solid #E3E1DA', marginTop: 8, paddingTop: 12 }}><span className="muted">Delivery</span><span>{deliveryLabel(order.deliveryFee)}</span></div>
           <div className="ln tot"><span>Total</span><span>{money(order.total)}</span></div>

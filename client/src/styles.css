@@ -473,3 +473,33 @@ button.avatar:hover{filter:brightness(.96)}
 /* delivery fee note on the payment page */
 .delivery-note{display:flex;gap:14px;align-items:flex-start;background:#FFF1D6;border:1.5px solid #E5B454;border-left-width:6px;border-radius:16px;padding:16px 18px;color:#4A3200}
 .delivery-note svg{flex:none;margin-top:2px}
+
+/* sizes and colours */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:34px;padding:0 14px;border-radius:20px;border:1.5px solid var(--edge);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.chip.big{min-height:44px;min-width:48px;font-size:14px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.options{border:0;padding:0;margin:0;min-width:0}
+.options legend{padding:0;margin-bottom:8px}
+/* WhatsApp */
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#1FAF55;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.22);transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+.totop{bottom:92px!important}
+.wa-link{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 14px;border-radius:20px;background:#157F3D;color:#fff;font-size:13px;font-weight:600}
+@media (max-width:760px){.wa-float{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px}.totop{bottom:calc(80px + env(safe-area-inset-bottom))!important}.fbot{padding-bottom:84px}}
+/* footer links, agreement, legal and not-found pages */
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+.flinks a:hover{text-decoration:underline}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5}
+.agree input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--accent)}
+.agree a{color:var(--accent);font-weight:600;text-decoration:underline}
+.legal{max-width:720px;margin:0 auto;padding:40px 0 56px;line-height:1.7}
+.legal h2{font-size:21px;margin:28px 0 8px}
+.legal p,.legal ul{margin:0 0 12px}
+.legal ul{padding-left:22px}
+.legal a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}
+.nf{text-align:center;padding:64px 0 80px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.nf-code{font-family:var(--serif);font-size:clamp(96px,28vw,170px);line-height:1;color:var(--accent);opacity:.9}
+/* keep the footer's top and bottom spacing on phones (the page wrapper removes it) */
+@media (max-width:760px){.foot .wrap.fgrid{padding-top:40px;padding-bottom:28px}.foot .wrap.fbot{padding-top:18px;padding-bottom:84px}}

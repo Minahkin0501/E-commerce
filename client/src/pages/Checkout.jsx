@@ -5,7 +5,7 @@ import { sendVerification } from '../verifyEmail';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { ErrorMsg, Steps, Spinner } from '../components/ui.jsx';
-import { DELIVERY_FEE, money, deliveryLabel } from '../utils';
+import { DELIVERY_FEE, money, deliveryLabel, lineKey, optionText } from '../utils';
 
 export default function Checkout() {
   const { profile, fbUser } = useAuth();
@@ -60,7 +60,7 @@ export default function Checkout() {
     setBusy(true);
     try {
       const order = await api.post('/orders', {
-        items: cart.items.map((i) => ({ productId: i.productId, qty: i.qty })),
+        items: cart.items.map((i) => ({ productId: i.productId, qty: i.qty, size: i.size, color: i.color })),
         shipping: f,
       });
       cart.clear();
@@ -122,8 +122,8 @@ export default function Checkout() {
         <aside className="r card sum stack" style={{ gap: 6 }}>
           <h3 style={{ marginBottom: 8 }}>Order summary</h3>
           {cart.items.map((it) => (
-            <div className="ln" key={it.productId}>
-              <span>{it.name} <span className="muted">× {it.qty}</span></span>
+            <div className="ln" key={lineKey(it)}>
+              <span>{it.name} <span className="muted">× {it.qty}</span>{optionText(it) && <span className="muted small" style={{ display: 'block' }}>{optionText(it)}</span>}</span>
               <span>{money(it.price * it.qty)}</span>
             </div>
           ))}

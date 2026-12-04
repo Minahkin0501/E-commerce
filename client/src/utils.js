@@ -33,5 +33,11 @@ export function tintFor(name = '') {
 export const CONTACT = {
   email: 'aminahodun22@gmail.com',
   phone: '09159967205',
+  whatsapp: '2349159967205', // international format, no + or leading 0
   instagram: 'minahkin',
 };
+
+/** "Size M · Red" for a cart or order line. */
+export const optionText = (i) => [i.size && `Size ${i.size}`, i.color].filter(Boolean).join(' · ');
+/** One cart or order line per product, size and colour. */
+export const lineKey = (i) => [i.productId || i.product, i.size || '', i.color || ''].join('|');

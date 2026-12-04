@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import Layout from './components/Layout.jsx';
 import { RequireAuth, RequireAdmin } from './components/Guards.jsx';
@@ -14,6 +14,8 @@ import Payment from './pages/Payment.jsx';
 import MyOrders from './pages/MyOrders.jsx';
 import OrderDetail from './pages/OrderDetail.jsx';
 import Notifications from './pages/Notifications.jsx';
+import NotFound from './pages/NotFound.jsx';
+import { Privacy, Terms } from './pages/Legal.jsx';
 
 import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 import AdminProducts from './pages/admin/AdminProducts.jsx';
@@ -41,6 +43,9 @@ export default function App() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="*" element={<NotFound />} />
 
           <Route element={<RequireAuth />}>
             <Route path="/checkout" element={<Checkout />} />
@@ -67,8 +72,6 @@ export default function App() {
             <Route path="/admin/notifications" element={<Notifications />} />
           </Route>
         </Route>
-
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
   );

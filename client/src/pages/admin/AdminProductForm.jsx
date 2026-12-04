@@ -4,10 +4,11 @@ import { api, imgUrl } from '../../api';
 import { auth } from '../../firebase';
 import { ErrorMsg, Loading, Spinner } from '../../components/ui.jsx';
 import PhotoEditor, { autoFit } from '../../components/PhotoEditor.jsx';
+import TagInput from '../../components/TagInput.jsx';
 import { CATEGORIES } from '../../utils';
 
 const MAX_IMAGES = 8;
-const empty = { name: '', description: '', price: '', stock: '', category: '', images: [], active: true };
+const empty = { name: '', description: '', price: '', stock: '', category: '', images: [], sizes: [], colors: [], active: true };
 
 export default function AdminProductForm() {
   const { id } = useParams();
@@ -165,6 +166,15 @@ export default function AdminProductForm() {
                 </select>
               </div>
             </div>
+          </section>
+
+          <section className="card stack" aria-labelledby="g4">
+            <div>
+              <h3 id="g4">Sizes and colours</h3>
+              <p className="muted small">Optional. Customers must pick from what you add here. Leave empty if the product has no choice. Stock is counted for the product as a whole.</p>
+            </div>
+            <TagInput id="psz" label="Sizes" hint="e.g. M or 42" values={f.sizes || []} suggestions={f.category === 'Shoes' ? ['37', '38', '39', '40', '41', '42', '43', '44', '45'] : ['S', 'M', 'L', 'XL', 'XXL', 'One size']} onChange={(sizes) => setF((cur) => ({ ...cur, sizes }))} />
+            <TagInput id="pco" label="Colours" hint="e.g. Wine red" values={f.colors || []} suggestions={['Black', 'White', 'Brown', 'Blue', 'Red', 'Green']} onChange={(colors) => setF((cur) => ({ ...cur, colors }))} />
           </section>
 
           <section className="card stack" aria-labelledby="g2">

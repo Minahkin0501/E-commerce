@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import { Empty, ProductImage, Steps } from '../components/ui.jsx';
-import { DELIVERY_FEE, money, deliveryLabel } from '../utils';
+import { DELIVERY_FEE, money, deliveryLabel, lineKey, optionText } from '../utils';
 
 export default function Cart() {
   const cart = useCart();
@@ -19,17 +19,18 @@ export default function Cart() {
         <div className="cols">
           <div className="l card" style={{ padding: '8px 24px' }}>
             {cart.items.map((it) => (
-              <div className="item" key={it.productId}>
+              <div className="item" key={lineKey(it)}>
                 <ProductImage name={it.name} image={it.image} className="thumb" style={{ aspectRatio: '1/1', width: 64, height: 64, fontSize: 11 }} />
                 <div className="grow">
                   <Link className="bold" to={`/product/${it.productId}`}>{it.name}</Link>
+                  {optionText(it) && <div className="small">{optionText(it)}</div>}
                   <div className="muted small">{money(it.price)} each</div>
-                  <button className="small" style={{ color: '#B42318', textDecoration: 'underline', background: 'none', border: 0, padding: 0, cursor: 'pointer' }} onClick={() => cart.remove(it.productId)}>Remove</button>
+                  <button className="small" style={{ color: '#B42318', textDecoration: 'underline', background: 'none', border: 0, padding: 0, cursor: 'pointer' }} onClick={() => cart.remove(lineKey(it))}>Remove</button>
                 </div>
                 <div className="qty">
-                  <button aria-label="Decrease quantity" onClick={() => cart.setQty(it.productId, it.qty - 1)}>−</button>
+                  <button aria-label="Decrease quantity" onClick={() => cart.setQty(lineKey(it), it.qty - 1)}>−</button>
                   <span>{it.qty}</span>
-                  <button aria-label="Increase quantity" onClick={() => cart.setQty(it.productId, it.qty + 1)}>+</button>
+                  <button aria-label="Increase quantity" onClick={() => cart.setQty(lineKey(it), it.qty + 1)}>+</button>
                 </div>
                 <div className="bold" style={{ minWidth: 80, textAlign: 'right' }}>{money(it.price * it.qty)}</div>
               </div>

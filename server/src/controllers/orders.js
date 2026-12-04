@@ -3,6 +3,7 @@ import Product from '../models/Product.js';
 import Notification from '../models/Notification.js';
 import User from '../models/User.js';
 import { HttpError } from '../middleware/error.js';
+import { emailAdminsPaymentSubmitted, emailCustomerPaymentResult } from '../services/orderEmails.js';
 
 const money = (n) => `₦${Number(n).toLocaleString("en-NG", { maximumFractionDigits: 2 })}`;
 
@@ -89,18 +90,45 @@ export async function createOrder(req, res) {
     if (!String(shipping[f] || '').trim()) throw new HttpError(400, `Please fill in your ${f}.`);
   }
 
-  // merge duplicate lines and validate quantities
-  const wanted = new Map();
+  // merge identical lines (same product, size and colour) and validate quantities
+  const lines = new Map();
   for (const line of items) {
     const qty = parseInt(line.qty, 10);
     if (!line.productId || !Number.isInteger(qty) || qty < 1 || qty > 99) throw new HttpError(400, 'Invalid cart item.');
-    wanted.set(String(line.productId), (wanted.get(String(line.productId)) || 0) + qty);
+    const want = { productId: String(line.productId), size: String(line.size || ''), color: String(line.color || ''), qty };
+    const key = JSON.stringify([want.productId, want.size, want.color]);
+    if (lines.has(key)) lines.get(key).qty += qty;
+    else lines.set(key, want);
   }
+
+  // stock is counted per product, across all its sizes and colours
+  const wanted = new Map();
+  for (const l of lines.values()) wanted.set(l.productId, (wanted.get(l.productId) || 0) + l.qty);
 
   const products = await Product.find({ _id: { $in: [...wanted.keys()] }, active: true });
   if (products.length !== wanted.size) throw new HttpError(400, 'Some items in your cart are no longer available.');
+  const byId = new Map(products.map((p) => [String(p._id), p]));
 
-  // reserve stock atomically; roll back if any line cannot be fulfilled
+  // every choice must be one the product actually offers
+  const orderItems = [...lines.values()].map((l) => {
+    const p = byId.get(l.productId);
+    for (const [field, list, word] of [['size', p.sizes, 'size'], ['color', p.colors, 'colour']]) {
+      if (list.length && !list.includes(l[field])) {
+        throw new HttpError(400, `Please choose an available ${word} for "${p.name}": remove it from your cart and add it again.`);
+      }
+    }
+    return {
+      product: p._id,
+      name: p.name,
+      price: p.price,
+      qty: l.qty,
+      image: p.images?.[0] || '',
+      size: p.sizes.length ? l.size : '',
+      color: p.colors.length ? l.color : '',
+    };
+  });
+
+  // reserve stock atomically; roll back if any product cannot be fulfilled
   const reserved = [];
   try {
     for (const p of products) {
@@ -114,13 +142,6 @@ export async function createOrder(req, res) {
     throw err;
   }
 
-  const orderItems = products.map((p) => ({
-    product: p._id,
-    name: p.name,
-    price: p.price,
-    qty: wanted.get(String(p._id)),
-    image: p.images?.[0] || '',
-  }));
   const subtotal = orderItems.reduce((s, i) => s + i.price * i.qty, 0);
   const deliveryFee = Number(process.env.DELIVERY_FEE ?? 0);
 
@@ -197,7 +218,7 @@ export async function markPaid(req, res) {
   });
 
   // tell every admin there is a payment to check
-  const admins = await User.find({ role: 'admin' }).select('_id');
+  const admins = await User.find({ role: 'admin' }).select('_id email');
   if (admins.length) {
     await Notification.insertMany(
       admins.map((a) => ({
@@ -210,6 +231,7 @@ export async function markPaid(req, res) {
       }))
     );
   }
+  await emailAdminsPaymentSubmitted(order, admins.map((a) => a.email));
   res.json(order);
 }
 
@@ -271,6 +293,9 @@ export async function verifyPayment(req, res) {
           body: order.payment.adminNote || "We couldn't find a matching transfer. Please contact us or place the order again.",
         }
   );
+  // the account's own address, not the one typed at checkout
+  const customer = await User.findById(order.user).select('email');
+  await emailCustomerPaymentResult(order, customer?.email);
   res.json(order);
 }
 

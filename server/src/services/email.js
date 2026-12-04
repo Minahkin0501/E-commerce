@@ -5,19 +5,23 @@ const STORE = "Minahkin's Closet";
 export const mailConfigured = () => Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
 
 let transport;
-function mailer() {
+export function mailer() {
   const port = Number(process.env.SMTP_PORT || 465);
   transport ||= nodemailer.createTransport({
     host: process.env.SMTP_HOST || 'smtp.gmail.com',
     port,
     secure: port === 465,
+    // never leave a customer waiting on a slow mail server
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
     // Google shows app passwords with spaces; they aren't part of the password
     auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS.replace(/\s/g, '') },
   });
   return transport;
 }
 
-const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 /** First name only, and nothing that could pass for a link: the name is typed by whoever signs up. */
 export function greetingName(name) {

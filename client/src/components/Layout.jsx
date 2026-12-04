@@ -1,5 +1,6 @@
 import { CONTACT } from '../utils';
 import { useSignOut } from './SignOut.jsx';
+import WhatsAppButton from './WhatsApp.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -227,7 +228,10 @@ function Footer() {
           <a href={`https://instagram.com/${CONTACT.instagram}`} target="_blank" rel="noreferrer">@{CONTACT.instagram}</a>
         </div>
       </div>
-      <div className="wrap fbot">© {new Date().getFullYear()} Minahkin's Closet</div>
+      <div className="wrap fbot">
+        <span>© {new Date().getFullYear()} Minahkin's Closet</span>
+        <span className="flinks"><Link to="/terms">Terms of Service</Link><Link to="/privacy">Privacy Policy</Link></span>
+      </div>
     </footer>
   );
 }
@@ -241,6 +245,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }

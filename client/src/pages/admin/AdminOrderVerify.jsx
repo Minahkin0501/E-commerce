@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../api';
 import { ErrorMsg, Loading, ProductImage, StatusBadge, Spinner } from '../../components/ui.jsx';
-import { fmtDateTime, money, deliveryLabel } from '../../utils';
+import { fmtDateTime, money, deliveryLabel, lineKey, optionText } from '../../utils';
 
 export default function AdminOrderVerify() {
   const { id } = useParams();
@@ -111,9 +111,9 @@ export default function AdminOrderVerify() {
 
           <section className="card" style={{ padding: '8px 24px' }} aria-label="Items">
             {order.items.map((it) => (
-              <div className="item" key={it.product}>
+              <div className="item" key={lineKey(it)}>
                 <ProductImage name={it.name} image={it.image} className="thumb" style={{ aspectRatio: '1/1', width: 64, height: 64, fontSize: 11 }} />
-                <div className="grow"><div className="bold">{it.name}</div><div className="muted small">Qty {it.qty}</div></div>
+                <div className="grow"><div className="bold">{it.name}</div>{optionText(it) && <div className="small bold">{optionText(it)}</div>}<div className="muted small">Qty {it.qty}</div></div>
                 <div className="bold">{money(it.price * it.qty)}</div>
               </div>
             ))}

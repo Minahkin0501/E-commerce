@@ -17,6 +17,8 @@ const itemSchema = new mongoose.Schema(
     price: Number, // price at the time of ordering
     qty: Number,
     image: String,
+    size: String,
+    color: String,
   },
   { _id: false }
 );

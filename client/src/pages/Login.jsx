@@ -13,6 +13,7 @@ function strength(pw) {
   if (/[^A-Za-z0-9]/.test(pw) || pw.length >= 12) n++;
   return n;
 }
+const AGREE = 'Please tick the box to agree to the Terms of Service and Privacy Policy.';
 const COLORS = ['#E3DCCF', '#D9534F', '#F2B544', '#7CB89F', '#0F5D4B'];
 const WORDS = ['Use at least 8 characters.', 'Weak. Add more characters.', 'Fair. Add a number or a capital.', 'Good. Nearly there.', 'Strong password.'];
 
@@ -25,6 +26,7 @@ export default function Login() {
   const [reset, setReset] = useState(false);
   const [f, setF] = useState({ name: '', email: '', password: '' });
   const [show, setShow] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const [err, setErr] = useState('');
   const [info, setInfo] = useState('');
   const [busy, setBusy] = useState(false);
@@ -62,6 +64,7 @@ export default function Login() {
     e.preventDefault();
     if (mode === 'in') return run(() => login(f.email.trim(), f.password), done);
     if (!f.name.trim()) return setErr('Please enter your name.');
+    if (!agreed) return setErr(AGREE);
     if (f.password.length < 8) return setErr('Password must be at least 8 characters.');
     return run(() => register(f.name.trim(), f.email.trim(), f.password), async () => { setReset(false); setMode('verify'); });
   };
@@ -136,7 +139,7 @@ export default function Login() {
                 <h2 style={{ fontSize: 36 }}>{up ? 'Create your account' : 'Sign in'}</h2>
                 <p className="muted" style={{ marginTop: 4 }}>{up ? 'It takes less than a minute.' : 'Good to see you again.'}</p>
               </div>
-              <button type="button" className="btn btn-outline btn-lg btn-block" disabled={busy} onClick={() => run(google, done)}>
+              <button type="button" className="btn btn-outline btn-lg btn-block" disabled={busy} onClick={() => (up && !agreed ? setErr(AGREE) : run(google, done))}>
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z" />
                   <path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.2 1.100-3.800 1.100-2.900 0-5.400-2-6.300-4.600H2.100v2.800A11 11 0 0 0 12 23z" />
@@ -168,6 +171,14 @@ export default function Login() {
                   </>
                 )}
               </div>
+              {up ? (
+                <label className="agree">
+                  <input type="checkbox" checked={agreed} onChange={(e) => { setAgreed(e.target.checked); setErr(''); }} />
+                  <span>I agree to the <a href="/terms" target="_blank" rel="noreferrer">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</span>
+                </label>
+              ) : (
+                <p className="agree muted"><span>By continuing, you agree to our <a href="/terms" target="_blank" rel="noreferrer">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</span></p>
+              )}
               <ErrorMsg error={err} />
               <button className="btn btn-primary btn-lg btn-block" style={{ minHeight: 56 }} disabled={busy}>
                 {busy && <Spinner />}{busy ? 'Please wait…' : up ? 'Create account' : 'Sign in'}

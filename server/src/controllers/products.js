@@ -54,6 +54,9 @@ export async function adminGetProduct(req, res) {
   res.json(product);
 }
 
+/** Trimmed, non-empty, without repeats. */
+const optionList = (list) => [...new Set(list.filter((s) => typeof s === 'string').map((s) => s.trim().slice(0, 30)).filter(Boolean))].slice(0, 20);
+
 function pickProductFields(body) {
   const out = {};
   for (const k of ['name', 'description', 'category']) if (body[k] !== undefined) out[k] = String(body[k]).trim();
@@ -61,6 +64,7 @@ function pickProductFields(body) {
   if (body.stock !== undefined) out.stock = parseInt(body.stock, 10);
   if (body.active !== undefined) out.active = Boolean(body.active);
   if (Array.isArray(body.images)) out.images = body.images.filter((s) => typeof s === 'string').slice(0, 8);
+  for (const k of ['sizes', 'colors']) if (Array.isArray(body[k])) out[k] = optionList(body[k]);
   return out;
 }
 

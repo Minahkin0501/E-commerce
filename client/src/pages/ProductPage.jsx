@@ -15,12 +15,16 @@ export default function ProductPage() {
   const [qty, setQty] = useState(1);
   const [active, setActive] = useState(0);
   const [added, setAdded] = useState(false);
+  const [choice, setChoice] = useState({ size: '', color: '' });
+  const [missing, setMissing] = useState('');
 
   useEffect(() => {
     setProduct(null);
     setError('');
     setQty(1);
     setActive(0);
+    setChoice({ size: '', color: '' });
+    setMissing('');
     api
       .get(`/products/${id}`)
       .then((p) => {
@@ -37,8 +41,24 @@ export default function ProductPage() {
   const soldOut = product.stock === 0;
   const images = product.images?.length ? product.images : [null];
 
+  const groups = [
+    { key: 'size', label: 'Size', word: 'size', list: product.sizes || [] },
+    { key: 'color', label: 'Colour', word: 'colour', list: product.colors || [] },
+  ].filter((g) => g.list.length);
+
+  // adds to the cart only once every choice has been made
+  const put = () => {
+    const need = groups.filter((g) => !choice[g.key]).map((g) => g.word);
+    if (need.length) {
+      setMissing(`Please choose a ${need.join(' and a ')}.`);
+      return false;
+    }
+    cart.add(product, qty, choice);
+    return true;
+  };
+
   const add = () => {
-    cart.add(product, qty);
+    if (!put()) return;
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
@@ -79,6 +99,18 @@ export default function ProductPage() {
           </div>
           <p className="muted" style={{ whiteSpace: 'pre-line' }}>{product.description || 'No description yet.'}</p>
 
+          {!soldOut && groups.map((g) => (
+            <fieldset className="options" key={g.key}>
+              <legend className="lbl">{g.label}{choice[g.key] && <span className="muted">: {choice[g.key]}</span>}</legend>
+              <div className="chips">
+                {g.list.map((v) => (
+                  <button type="button" key={v} className={`chip big ${choice[g.key] === v ? 'on' : ''}`} aria-pressed={choice[g.key] === v} onClick={() => { setChoice({ ...choice, [g.key]: v }); setMissing(''); }}>{v}</button>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          {missing && <div className="callout err small" role="alert">{missing}</div>}
+
           {!soldOut && (
             <div className="stack" style={{ gap: 6 }}>
               <span className="lbl">Quantity</span>
@@ -93,7 +125,7 @@ export default function ProductPage() {
             <button className="btn btn-primary btn-lg" style={{ flex: '1 1 200px' }} disabled={soldOut} onClick={add}>
               {added ? 'Added ✓' : 'Add to cart'}
             </button>
-            <button className="btn btn-outline btn-lg" style={{ flex: '1 1 160px' }} disabled={soldOut} onClick={() => { cart.add(product, qty); navigate('/checkout'); }}>
+            <button className="btn btn-outline btn-lg" style={{ flex: '1 1 160px' }} disabled={soldOut} onClick={() => { if (put()) navigate('/checkout'); }}>
               Buy now
             </button>
           </div>
