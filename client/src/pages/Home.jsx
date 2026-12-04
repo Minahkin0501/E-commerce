@@ -60,7 +60,7 @@ export default function Home() {
         </div>
         <div className="hero-art" aria-hidden="true">
           <img className="ph big" src="/hero/woman.jpg" alt="" style={{ objectFit: 'cover', objectPosition: 'center 25%' }} />
-          <img className="ph" src="/hero/man.jpg" alt="" style={{ objectFit: 'cover', objectPosition: 'center 20%' }} />
+          <img className="ph" src="/hero/man.jpg" alt="" style={{ objectFit: 'cover', objectPosition: 'center 30%' }} />
           <img className="ph" src="/categories/clothing.jpg" alt="" style={{ objectFit: 'cover', objectPosition: 'center 70%' }} />
         </div>
       </section>
@@ -87,8 +87,7 @@ export default function Home() {
             <span className="eyebrow">About us</span>
             <h2 className="display" style={{ fontSize: 'clamp(30px, 7.5vw, 44px)' }}>Clothing you'll reach for again and again.</h2>
             <p className="muted" style={{ fontSize: 17, lineHeight: 1.65 }}>
-              Minahkin's Closet is an online boutique selling dresses, tops, bottoms and accessories. [Add two or three sentences about
-              who runs the store, what makes the pieces special, and where you deliver.]
+              Minahkin's Closet is an online and offline boutique selling dresses, tops, bottoms and accessories. Our mission is simple: to help you look good, feel confident, and express your unique style everyday. Your style, our passion.
             </p>
             <div className="about-cta"><GateLink className="btn btn-dark btn-lg" to="/shop">Browse the collection</GateLink></div>
           </div>

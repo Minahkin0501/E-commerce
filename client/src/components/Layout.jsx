@@ -208,7 +208,7 @@ function Footer() {
       <div className="wrap fgrid">
         <div className="fcol" style={{ flex: '1.4 1 240px' }}>
           <span className="logo">Minahkin's Closet</span>
-          <span>[Store tagline]</span>
+          <span>Your style, our passion.</span>
         </div>
         <div className="fcol">
           <strong>Shop</strong>
