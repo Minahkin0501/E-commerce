@@ -17,7 +17,7 @@ async function request(path, { method = 'GET', body } = {}) {
     body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || 'Something went wrong. Please try again.');
+  if (!res.ok) throw Object.assign(new Error(data.message || 'Something went wrong. Please try again.'), { status: res.status });
   return data;
 }
 

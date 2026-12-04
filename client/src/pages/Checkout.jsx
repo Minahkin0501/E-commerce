@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { sendEmailVerification } from 'firebase/auth';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
+import { sendVerification } from '../verifyEmail';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { ErrorMsg, Steps, Spinner } from '../components/ui.jsx';
-import { DELIVERY_FEE, money } from '../utils';
+import { DELIVERY_FEE, money, deliveryLabel } from '../utils';
 
 export default function Checkout() {
   const { profile, fbUser } = useAuth();
@@ -39,7 +39,7 @@ export default function Checkout() {
   const resend = async () => {
     setNotice('');
     try {
-      await sendEmailVerification(fbUser);
+      await sendVerification(fbUser);
       setNotice('Verification email sent. Check your inbox (and spam folder).');
     } catch {
       setNotice('Could not send the email right now. Please wait a minute and try again.');
@@ -128,7 +128,7 @@ export default function Checkout() {
             </div>
           ))}
           <div className="ln" style={{ borderTop: '1px solid #E3E1DA', marginTop: 8, paddingTop: 12 }}><span className="muted">Subtotal</span><span>{money(cart.subtotal)}</span></div>
-          <div className="ln"><span className="muted">Delivery</span><span>{money(DELIVERY_FEE)}</span></div>
+          <div className="ln"><span className="muted">Delivery</span><span>{deliveryLabel(DELIVERY_FEE)}</span></div>
           <div className="ln tot"><span>Total</span><span>{money(cart.subtotal + DELIVERY_FEE)}</span></div>
           <ErrorMsg error={error} />
           <button className="btn btn-primary btn-lg btn-block" style={{ marginTop: 14 }} disabled={busy}>

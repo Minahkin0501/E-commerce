@@ -1,6 +1,8 @@
 export const money = (n) => `₦${Number(n || 0).toLocaleString("en-NG", { maximumFractionDigits: 2 })}`;
 
-export const DELIVERY_FEE = Number(import.meta.env.VITE_DELIVERY_FEE ?? 2000);
+export const DELIVERY_FEE = Number(import.meta.env.VITE_DELIVERY_FEE ?? 0);
+/** A fee of 0 means it depends on the customer's location and is agreed later. */
+export const deliveryLabel = (fee) => (Number(fee) > 0 ? money(fee) : 'To be confirmed');
 
 export const fmtDate = (d) =>
   d ? new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '';

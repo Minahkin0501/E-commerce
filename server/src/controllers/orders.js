@@ -122,7 +122,7 @@ export async function createOrder(req, res) {
     image: p.images?.[0] || '',
   }));
   const subtotal = orderItems.reduce((s, i) => s + i.price * i.qty, 0);
-  const deliveryFee = Number(process.env.DELIVERY_FEE ?? 2000);
+  const deliveryFee = Number(process.env.DELIVERY_FEE ?? 0);
 
   const order = await Order.create({
     orderNumber: await nextOrderNumber(),

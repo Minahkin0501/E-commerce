@@ -45,6 +45,10 @@ export async function requireAuth(req, res, next) {
         email,
         name: decoded.name || '',
         role: shouldBeAdmin ? 'admin' : 'customer',
+      }).catch(async (err) => {
+        const existing = err.code === 11000 && (await User.findOne({ uid: decoded.uid }));
+        if (!existing) throw err;
+        return existing;
       });
     } else if (shouldBeAdmin && user.role !== 'admin') {
       user.role = 'admin';

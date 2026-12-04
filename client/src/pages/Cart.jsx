@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import { Empty, ProductImage, Steps } from '../components/ui.jsx';
-import { DELIVERY_FEE, money } from '../utils';
+import { DELIVERY_FEE, money, deliveryLabel } from '../utils';
 
 export default function Cart() {
   const cart = useCart();
@@ -38,7 +38,7 @@ export default function Cart() {
           <aside className="r card sum stack" style={{ gap: 6 }}>
             <h3 style={{ marginBottom: 8 }}>Order summary</h3>
             <div className="ln"><span className="muted">Subtotal ({cart.count} items)</span><span>{money(cart.subtotal)}</span></div>
-            <div className="ln"><span className="muted">Delivery</span><span>{money(DELIVERY_FEE)}</span></div>
+            <div className="ln"><span className="muted">Delivery</span><span>{deliveryLabel(DELIVERY_FEE)}</span></div>
             <div className="ln tot"><span>Total</span><span>{money(cart.subtotal + DELIVERY_FEE)}</span></div>
             <button className="btn btn-primary btn-lg btn-block" style={{ marginTop: 14 }} onClick={() => navigate('/checkout')}>Proceed to checkout</button>
             <Link className="btn btn-outline btn-block" to="/shop">Continue shopping</Link>

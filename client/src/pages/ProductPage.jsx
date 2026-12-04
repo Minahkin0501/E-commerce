@@ -49,7 +49,7 @@ export default function ProductPage() {
       <div className="cols" style={{ marginTop: 20, gap: 48 }}>
         <div className="l" style={{ flex: '1 1 440px' }}>
           <div style={{ position: 'relative' }}>
-            <ProductImage product={{ ...product, images: [images[active]].filter(Boolean) }} className="sq" style={{ aspectRatio: '1/1' }} />
+            <ProductImage product={{ ...product, images: [images[active]].filter(Boolean) }} style={{ aspectRatio: '3/4' }} />
             {images.length > 1 && (
               <>
                 <button type="button" className="gal-btn l" aria-label="Previous image" onClick={() => setActive((active - 1 + images.length) % images.length)}>‹</button>
@@ -62,7 +62,7 @@ export default function ProductPage() {
             <div className="row" style={{ marginTop: 14, gap: 12, flexWrap: 'nowrap', overflowX: 'auto', padding: 3 }}>
               {images.map((src, i) => (
                 <button key={src} onClick={() => setActive(i)} aria-label={`Show image ${i + 1}`} style={{ width: 88, flex: 'none', padding: 0, border: 0, background: 'none', outline: i === active ? '2px solid #0E6B58' : 'none', outlineOffset: 2, borderRadius: 16 }}>
-                  <img src={imgUrl(src)} alt="" className="ph sq" style={{ width: 88, objectFit: 'contain', background: '#F3EEE6' }} />
+                  <img src={imgUrl(src)} alt="" className="ph" style={{ width: 88, objectFit: 'contain', background: '#F3EEE6' }} />
                 </button>
               ))}
             </div>

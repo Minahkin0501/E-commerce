@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { ErrorMsg, Loading, StatusBadge, Steps, Spinner } from '../components/ui.jsx';
-import { money } from '../utils';
+import { money, deliveryLabel } from '../utils';
 
 const HOLD_HOURS = Number(import.meta.env.VITE_ORDER_EXPIRY_HOURS) || 24;
 
@@ -97,6 +97,18 @@ export default function Payment() {
             </div>
           </div>
 
+          {!(order.deliveryFee > 0) && (
+            <div className="delivery-note" role="note">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 6h11v10H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" />
+              </svg>
+              <div>
+                <div className="bold">Delivery fee is not included</div>
+                <div className="small">Delivery rates vary with your location. Our dispatch team will contact you with the actual delivery price. The amount below covers your items only.</div>
+              </div>
+            </div>
+          )}
+
           <section className="card stack" aria-labelledby="ad">
             <div className="row between"><h3 id="ad">Pay to this account</h3><span className="muted small">Bank transfer</span></div>
             {notSet ? (
@@ -139,7 +151,7 @@ export default function Payment() {
           {order.items.map((it) => (
             <div className="ln" key={it.product}><span>{it.name} <span className="muted">× {it.qty}</span></span><span>{money(it.price * it.qty)}</span></div>
           ))}
-          <div className="ln" style={{ borderTop: '1px solid #E3E1DA', marginTop: 8, paddingTop: 12 }}><span className="muted">Delivery</span><span>{money(order.deliveryFee)}</span></div>
+          <div className="ln" style={{ borderTop: '1px solid #E3E1DA', marginTop: 8, paddingTop: 12 }}><span className="muted">Delivery</span><span>{deliveryLabel(order.deliveryFee)}</span></div>
           <div className="ln tot"><span>Total</span><span>{money(order.total)}</span></div>
           <div className="muted small" style={{ marginTop: 12 }}>
             <strong style={{ color: '#17181C' }}>Deliver to</strong><br />

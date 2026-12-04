@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { sendEmailVerification } from 'firebase/auth';
 import { friendlyAuthError, useAuth } from '../context/AuthContext.jsx';
 import { api } from '../api';
+import { sendVerification } from '../verifyEmail';
 import { ErrorMsg, Spinner } from '../components/ui.jsx';
 
 function strength(pw) {
@@ -81,7 +81,7 @@ export default function Login() {
 
   const resend = async () => {
     try {
-      await sendEmailVerification(fbUser);
+      await sendVerification(fbUser);
       setInfo('Verification email sent. Check your inbox.');
     } catch {
       setErr('Could not send the email right now. Please wait a minute and try again.');

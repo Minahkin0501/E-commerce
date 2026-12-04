@@ -7,11 +7,11 @@ import {
   GoogleAuthProvider,
   signOut,
   updateProfile,
-  sendEmailVerification,
   sendPasswordResetEmail,
 } from 'firebase/auth';
 import { auth } from '../firebase';
 import { api } from '../api';
+import { sendVerification } from '../verifyEmail';
 
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
@@ -67,8 +67,8 @@ export function AuthProvider({ children }) {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(cred.user, { displayName: name });
     await cred.user.getIdToken(true); // refresh so the token carries the display name
-    sendEmailVerification(cred.user).catch(() => {});
     await loadProfile();
+    sendVerification(cred.user).catch(() => {});
     return cred;
   };
 

@@ -78,7 +78,6 @@ function uploadToCloudinary(buffer) {
         {
           folder: 'minahkins-closet',
           resource_type: 'image',
-          transformation: [{ width: 2000, crop: 'limit', quality: 'auto:best', fetch_format: 'auto' }],
         },
         (err, result) => (err ? reject(err) : resolve(result.secure_url))
       )

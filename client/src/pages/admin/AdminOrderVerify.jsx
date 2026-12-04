@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../api';
 import { ErrorMsg, Loading, ProductImage, StatusBadge, Spinner } from '../../components/ui.jsx';
-import { fmtDateTime, money } from '../../utils';
+import { fmtDateTime, money, deliveryLabel } from '../../utils';
 
 export default function AdminOrderVerify() {
   const { id } = useParams();
@@ -133,7 +133,7 @@ export default function AdminOrderVerify() {
           <section className="card sum stack" style={{ gap: 6 }}>
             <h3 style={{ marginBottom: 8 }}>Totals</h3>
             <div className="ln"><span className="muted">Subtotal</span><span>{money(order.subtotal)}</span></div>
-            <div className="ln"><span className="muted">Delivery</span><span>{money(order.deliveryFee)}</span></div>
+            <div className="ln"><span className="muted">Delivery</span><span>{deliveryLabel(order.deliveryFee)}</span></div>
             <div className="ln tot"><span>Total</span><span>{money(order.total)}</span></div>
           </section>
         </aside>

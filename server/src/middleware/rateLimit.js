@@ -17,3 +17,13 @@ export const orderLimiter = make(60 * 60 * 1000, 60, 'Too many order actions. Pl
 
 // Image uploads (admin)
 export const uploadLimiter = make(60 * 60 * 1000, 100, 'Too many uploads. Please try again later.');
+
+// Verification emails, counted per account so one person can't flood an inbox
+export const mailLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  keyGenerator: (req) => req.user.uid,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { message: 'Too many emails requested. Please wait an hour and try again.' },
+});

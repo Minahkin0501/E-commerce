@@ -56,7 +56,9 @@ Server:
 | `FIREBASE_CLIENT_EMAIL` | `client_email` from the same file |
 | `FIREBASE_PRIVATE_KEY` | `private_key` from the same file, the whole value including `-----BEGIN PRIVATE KEY-----` and `-----END PRIVATE KEY-----` |
 | `ADMIN_EMAILS` | your admin email(s), comma separated |
-| `DELIVERY_FEE` | `2000` (or your fee, in naira) |
+| `DELIVERY_FEE` | `0` (the dispatch team confirms delivery), or a flat fee in naira |
+| `SMTP_USER` | the Gmail address that sends verification emails (optional) |
+| `SMTP_PASS` | a Google **App password** for that address |
 | `CLOUDINARY_URL` | the value from step 1 |
 | `CLIENT_URL` | your site address, e.g. `https://minahkins-closet.vercel.app` (you can add it after the first deploy) |
 | `CRON_SECRET` | any long random string (e.g. 32+ characters). Vercel sends it to the daily cleanup job; without it that job is refused |

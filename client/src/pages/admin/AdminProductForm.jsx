@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, imgUrl } from '../../api';
 import { auth } from '../../firebase';
 import { ErrorMsg, Loading, Spinner } from '../../components/ui.jsx';
+import PhotoEditor, { autoFit } from '../../components/PhotoEditor.jsx';
 import { CATEGORIES } from '../../utils';
 
 const MAX_IMAGES = 8;
@@ -29,31 +30,77 @@ export default function AdminProductForm() {
 
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
-  const onFiles = async (e) => {
+  // chosen files wait here and are adjusted one at a time
+  const [queue, setQueue] = useState([]);
+  const [editingImage, setEditingImage] = useState(null); // { src, file } when re-adjusting a saved photo
+
+  const onFiles = (e) => {
     let files = [...e.target.files];
+    e.target.value = '';
     if (!files.length) return;
     const room = MAX_IMAGES - f.images.length;
     if (files.length > room) {
-      setError(`A product can have up to ${MAX_IMAGES} images. Only the first ${Math.max(room, 0)} you chose were added.`);
+      setError(`A product can have up to ${MAX_IMAGES} images. Only the first ${Math.max(room, 0)} you chose will be added.`);
       files = files.slice(0, Math.max(room, 0));
-      if (!files.length) { e.target.value = ''; return; }
     } else setError('');
+    // originals may be large: they are resized before uploading
+    const tooBig = files.find((x) => x.size > 25 * 1024 * 1024);
+    if (tooBig) {
+      setError(`"${tooBig.name}" is bigger than 25 MB. Please choose a smaller image.`);
+      files = files.filter((x) => x.size <= 25 * 1024 * 1024);
+    }
+    setQueue(files);
+  };
+
+  // one request per photo keeps each request small (hosting limits request size)
+  const uploadOne = async (file) => {
+    const body = new FormData();
+    body.append('images', file);
+    const { urls } = await api.post('/admin/upload', body);
+    return urls[0];
+  };
+
+  const saveQueued = async (ready) => {
+    const url = await uploadOne(ready);
+    setF((cur) => ({ ...cur, images: [...cur.images, url] }));
+    setQueue((q) => q.slice(1));
+  };
+
+  const saveAllQueued = async () => {
+    const files = queue;
+    setQueue([]);
     setUploading(true);
+    setError('');
     try {
-      // one request per file keeps each request small (hosting limits request size)
       for (const file of files) {
-        if (file.size > 4 * 1024 * 1024) throw new Error(`"${file.name}" is bigger than 4 MB. Please choose a smaller image.`);
-        const body = new FormData();
-        body.append('images', file);
-        const { urls } = await api.post('/admin/upload', body);
-        setF((cur) => ({ ...cur, images: [...cur.images, ...urls] }));
+        const url = await uploadOne(await autoFit(file));
+        setF((cur) => ({ ...cur, images: [...cur.images, url] }));
       }
     } catch (err) {
       setError(err.message);
     } finally {
       setUploading(false);
-      e.target.value = '';
     }
+  };
+
+  const adjust = async (src) => {
+    setError('');
+    setUploading(true);
+    try {
+      const res = await fetch(imgUrl(src), { cache: 'reload' });
+      if (!res.ok) throw new Error();
+      setEditingImage({ src, file: new File([await res.blob()], 'photo.jpg') });
+    } catch {
+      setError("Couldn't open that photo for editing. Remove it and upload it again.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const saveAdjusted = async (ready) => {
+    const url = await uploadOne(ready);
+    setF((cur) => ({ ...cur, images: cur.images.map((s) => (s === editingImage.src ? url : s)) }));
+    setEditingImage(null);
   };
 
   const move = (i) =>
@@ -90,6 +137,17 @@ export default function AdminProductForm() {
           <h1 style={{ fontSize: 28 }}>{editing ? 'Edit product' : 'Add product'}</h1>
         </div>
       </div>
+      {queue.length > 0 && (
+        <PhotoEditor
+          key={`${queue[0].name}-${queue.length}`}
+          file={queue[0]}
+          remaining={queue.length - 1}
+          onSave={saveQueued}
+          onSaveAll={saveAllQueued}
+          onCancel={() => setQueue((q) => q.slice(1))}
+        />
+      )}
+      {editingImage && <PhotoEditor file={editingImage.file} onSave={saveAdjusted} onCancel={() => setEditingImage(null)} />}
       <div className="cols">
         <div className="l stack" style={{ gap: 24 }}>
           <section className="card stack" aria-labelledby="g1">
@@ -113,15 +171,16 @@ export default function AdminProductForm() {
             <div className="row between"><h3 id="g2">Images</h3><span className="muted small">{f.images.length} / {MAX_IMAGES}</span></div>
             <label className="drop" style={{ cursor: 'pointer' }}>
               <div className="bold" style={{ color: '#17181C' }}>{uploading && <Spinner />} {uploading ? 'Uploading…' : 'Click to choose images'}</div>
-              <div className="small">JPG, PNG or WEBP, up to 4 MB each. Add up to 8 photos; the first is the cover.</div>
+              <div className="small">JPG, PNG or WEBP. Add up to 8 photos; the first is the cover. Every photo is saved at the same size.</div>
               <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={onFiles} disabled={uploading || f.images.length >= MAX_IMAGES} />
             </label>
             {f.images.length > 0 && (
               <div className="row" style={{ alignItems: 'flex-start' }}>
                 {f.images.map((src, i) => (
                   <div key={src} className="stack" style={{ gap: 6, width: 96 }}>
-                    <img src={imgUrl(src)} alt={`Product ${i + 1}`} style={{ width: 96, height: 96, objectFit: 'cover', borderRadius: 12, outline: i === 0 ? '2px solid #0E6B58' : 'none', outlineOffset: 2 }} />
+                    <img src={imgUrl(src)} alt={`Product ${i + 1}`} style={{ width: 96, height: 128, objectFit: 'contain', background: '#F3EEE6', borderRadius: 12, outline: i === 0 ? '2px solid #0E6B58' : 'none', outlineOffset: 2 }} />
                     <div className="row" style={{ gap: 4 }}>
+                      {!src.endsWith('.svg') && <button type="button" className="small" disabled={uploading} style={{ background: 'none', border: 0, textDecoration: 'underline', cursor: 'pointer' }} onClick={() => adjust(src)}>Adjust</button>}
                       {i !== 0 && <button type="button" className="small" style={{ background: 'none', border: 0, textDecoration: 'underline', cursor: 'pointer' }} onClick={() => move(i)}>Make cover</button>}
                       <button type="button" className="small" style={{ background: 'none', border: 0, color: '#B42318', textDecoration: 'underline', cursor: 'pointer' }} onClick={() => dropImage(i)}>Remove</button>
                     </div>

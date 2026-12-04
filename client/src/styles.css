@@ -460,3 +460,16 @@ button.avatar:hover{filter:brightness(.96)}
   .hero-art img.ph.big{grid-column:1/-1;grid-row:auto;aspect-ratio:4/5}
   .hero-copy{flex:1 1 100%;min-width:0}
 }
+
+/* photo editor */
+.modal.editor{max-width:460px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:20px}
+.editor-canvas{display:block;align-self:center;width:min(100%,calc(48vh * .75));aspect-ratio:3/4;flex:none;border-radius:14px;border:1px solid var(--edge);cursor:grab;touch-action:none}
+.editor-canvas:active{cursor:grabbing}
+.slider{display:flex;align-items:center;gap:12px}
+.slider>span{flex:0 0 84px;font-size:14px}
+.slider input{flex:1;min-width:0;min-height:32px;accent-color:var(--accent)}
+@media (max-width:760px){.modal.editor .row{flex-direction:row;flex-wrap:wrap;align-items:center}.modal.editor .btn{width:auto}}
+
+/* delivery fee note on the payment page */
+.delivery-note{display:flex;gap:14px;align-items:flex-start;background:#FFF1D6;border:1.5px solid #E5B454;border-left-width:6px;border-radius:16px;padding:16px 18px;color:#4A3200}
+.delivery-note svg{flex:none;margin-top:2px}

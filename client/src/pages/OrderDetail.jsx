@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { ErrorMsg, Loading, ProductImage, StatusBadge, Spinner } from '../components/ui.jsx';
-import { STATUS, fmtDate, fmtDateTime, money } from '../utils';
+import { STATUS, fmtDate, fmtDateTime, money, deliveryLabel } from '../utils';
 
 const LEGEND = {
   pending_payment: 'Waiting for you to pay and tap "I have paid".',
@@ -161,7 +161,7 @@ export default function OrderDetail() {
           <section className="card sum stack" style={{ gap: 6 }}>
             <h3 style={{ marginBottom: 8 }}>Payment</h3>
             <div className="ln"><span className="muted">Subtotal</span><span>{money(order.subtotal)}</span></div>
-            <div className="ln"><span className="muted">Delivery</span><span>{money(order.deliveryFee)}</span></div>
+            <div className="ln"><span className="muted">Delivery</span><span>{deliveryLabel(order.deliveryFee)}</span></div>
             <div className="ln tot"><span>Total</span><span>{money(order.total)}</span></div>
             <div className="muted small" style={{ marginTop: 8 }}>Bank transfer · Reference {order.orderNumber}</div>
           </section>

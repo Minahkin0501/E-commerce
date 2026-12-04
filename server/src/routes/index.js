@@ -1,10 +1,11 @@
 import { Router } from 'express';
 import { requireAuth, requireAdmin, requireVerifiedEmail } from '../middleware/auth.js';
 import { wrap } from '../middleware/error.js';
-import { orderLimiter, uploadLimiter } from '../middleware/rateLimit.js';
+import { mailLimiter, orderLimiter, uploadLimiter } from '../middleware/rateLimit.js';
 import * as products from '../controllers/products.js';
 import * as orders from '../controllers/orders.js';
 import * as misc from '../controllers/misc.js';
+import { sendVerification } from '../controllers/verification.js';
 import { upload, uploadImages } from '../controllers/upload.js';
 
 const router = Router();
@@ -16,6 +17,7 @@ router.get('/products/:id', wrap(products.getProduct));
 /* ---------- signed-in customers ---------- */
 router.get('/auth/me', requireAuth, wrap(misc.me));
 router.patch('/auth/me', requireAuth, wrap(misc.updateMe));
+router.post('/auth/send-verification', requireAuth, mailLimiter, wrap(sendVerification));
 
 router.post('/orders', requireAuth, requireVerifiedEmail, orderLimiter, wrap(orders.createOrder));
 router.get('/orders/mine', requireAuth, wrap(orders.myOrders));
